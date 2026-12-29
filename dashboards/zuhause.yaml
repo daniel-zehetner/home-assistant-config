@@ -1,0 +1,2426 @@
+# Dashboard: Zuhause
+# url_path: zuhause-neu
+title: Zuhause
+views:
+- title: Start
+  path: start
+  icon: mdi:home
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Hinweise
+      icon: mdi:alert-outline
+    - type: tile
+      entity: binary_sensor.ba_svm_10_200_12_e_em_alarm
+      name: Wärmepumpe Alarm
+      grid_options:
+        columns: full
+      color: red
+      visibility:
+      - condition: state
+        entity: binary_sensor.ba_svm_10_200_12_e_em_alarm
+        state: 'on'
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_verbindungsstatus
+      name: Pool-Steuerung offline
+      grid_options:
+        columns: full
+      color: orange
+      icon: mdi:pool
+      visibility:
+      - condition: state
+        entity: sensor.aseko_asin_aqua_salt_110220989_verbindungsstatus
+        state: unavailable
+    - type: tile
+      entity: input_number.pool_ph_kanister_fuellstand
+      name: pH- Kanister fast leer
+      grid_options:
+        columns: full
+      color: red
+      visibility:
+      - condition: numeric_state
+        entity: input_number.pool_ph_kanister_fuellstand
+        below: 11
+    - type: tile
+      entity: sensor.geschirrspuler_betriebszustand
+      name: Geschirrspüler braucht Hilfe
+      grid_options:
+        columns: full
+      color: red
+      icon: mdi:dishwasher
+      visibility:
+      - condition: state
+        entity: sensor.geschirrspuler_betriebszustand
+        state:
+        - error
+        - actionrequired
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: binary_sensor.ba_svm_10_200_12_e_em_alarm
+        state: 'on'
+      - condition: state
+        entity: sensor.aseko_asin_aqua_salt_110220989_verbindungsstatus
+        state: unavailable
+      - condition: numeric_state
+        entity: input_number.pool_ph_kanister_fuellstand
+        below: 11
+      - condition: state
+        entity: sensor.geschirrspuler_betriebszustand
+        state:
+        - error
+        - actionrequired
+  - type: grid
+    cards:
+    - type: heading
+      heading: Gerade an
+      icon: mdi:power
+    - type: tile
+      entity: light.schlafzimmer
+      name: Nachtisch
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.schlafzimmer
+        state:
+        - 'on'
+    - type: tile
+      entity: light.nachtischhlampe_links
+      name: Nachtisch links
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.nachtischhlampe_links
+        state:
+        - 'on'
+    - type: tile
+      entity: light.nachttischlampe_rechts
+      name: Nachtisch rechts
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.nachttischlampe_rechts
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_licht_terasse
+      name: Terrasse
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_licht_terasse
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_schalten_licht_terasse
+      name: Terrasse (Schalten)
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_schalten_licht_terasse
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_schalten_licht_poolrand
+      name: Poolrand
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_schalten_licht_poolrand
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_poolhaus_abstellraum
+      name: Poolhaus Abstellraum
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_poolhaus_abstellraum
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_poolhaus_aufenthaltsraum
+      name: Poolhaus Aufenthalt
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_poolhaus_aufenthaltsraum
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_licht_garten
+      name: Garten (Gruppe)
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_licht_garten
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_licht_abstellraum_schalten
+      name: Abstellraum
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_licht_abstellraum_schalten
+        state:
+        - 'on'
+    - type: tile
+      entity: light.knx_interface_licht_nebenraum
+      name: Nebenraum
+      tap_action:
+        action: toggle
+      visibility:
+      - condition: state
+        entity: light.knx_interface_licht_nebenraum
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_haus_vorne_manuell
+      name: Bewässert Haus Vorne
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_haus_vorne_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_terasse_links_manuell
+      name: Bewässert Terrasse Links
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_terasse_links_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_terasse_rechts_manuell
+      name: Bewässert Terrasse Rechts
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_terasse_rechts_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_links_mitte_manuell
+      name: Bewässert Links Mitte
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_links_mitte_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_links_hinten_manuell
+      name: Bewässert Links Hinten
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_links_hinten_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_garage_vorne_manuell
+      name: Bewässert Garage Vorne
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_garage_vorne_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_garage_seitlich_manuell
+      name: Bewässert Garage Seitlich
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_garage_seitlich_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_rechts_hinten_manuell
+      name: Bewässert Rechts Hinten
+      icon: mdi:sprinkler-variant
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_rechts_hinten_manuell
+        state:
+        - 'on'
+    - type: tile
+      entity: script.bewaesserung_programm
+      name: Bewässerungsprogramm
+      icon: mdi:watering-can
+      visibility:
+      - condition: state
+        entity: script.bewaesserung_programm
+        state:
+        - 'on'
+    - type: tile
+      entity: vacuum.wohnzimmer_saros_10r
+      name: Saugroboter
+      visibility:
+      - condition: state
+        entity: vacuum.wohnzimmer_saros_10r
+        state:
+        - cleaning
+        - returning
+        - paused
+        - error
+    - type: tile
+      entity: lawn_mower.am310e_nera
+      name: Mähroboter
+      visibility:
+      - condition: state
+        entity: lawn_mower.am310e_nera
+        state:
+        - mowing
+        - returning
+        - paused
+        - error
+    - type: tile
+      entity: sensor.geschirrspuler_betriebszustand
+      name: Geschirrspüler
+      icon: mdi:dishwasher
+      visibility:
+      - condition: state
+        entity: sensor.geschirrspuler_betriebszustand
+        state:
+        - delayedstart
+        - run
+        - pause
+        - finished
+    - type: markdown
+      content: Alles aus, nichts läuft.
+      grid_options:
+        columns: full
+      visibility:
+      - condition: state
+        entity: light.schlafzimmer
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.nachtischhlampe_links
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.nachttischlampe_rechts
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_licht_terasse
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_schalten_licht_terasse
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_schalten_licht_poolrand
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_poolhaus_abstellraum
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_poolhaus_aufenthaltsraum
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_licht_garten
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_licht_abstellraum_schalten
+        state_not:
+        - 'on'
+      - condition: state
+        entity: light.knx_interface_licht_nebenraum
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_haus_vorne_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_terasse_links_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_terasse_rechts_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_links_mitte_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_links_hinten_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_garage_vorne_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_garage_seitlich_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_rechts_hinten_manuell
+        state_not:
+        - 'on'
+      - condition: state
+        entity: script.bewaesserung_programm
+        state_not:
+        - 'on'
+      - condition: state
+        entity: vacuum.wohnzimmer_saros_10r
+        state_not:
+        - cleaning
+        - returning
+        - paused
+        - error
+      - condition: state
+        entity: lawn_mower.am310e_nera
+        state_not:
+        - mowing
+        - returning
+        - paused
+        - error
+      - condition: state
+        entity: sensor.geschirrspuler_betriebszustand
+        state_not:
+        - delayedstart
+        - run
+        - pause
+        - finished
+  - type: grid
+    cards:
+    - type: heading
+      heading: Schnellaktionen
+      icon: mdi:gesture-tap
+    - type: button
+      name: Rollos auf
+      icon: mdi:arrow-up-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.open_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: Alle Rollos öffnen?
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Rollos zu
+      icon: mdi:arrow-down-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.close_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: Alle Rollos schließen?
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Rollos stop
+      icon: mdi:stop
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.stop_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Alle Lichter aus
+      icon: mdi:lightbulb-off
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: light.turn_off
+        target:
+          entity_id:
+          - light.schlafzimmer
+          - light.nachtischhlampe_links
+          - light.nachttischlampe_rechts
+          - light.knx_interface_licht_terasse
+          - light.knx_interface_schalten_licht_terasse
+          - light.knx_interface_schalten_licht_poolrand
+          - light.knx_interface_poolhaus_abstellraum
+          - light.knx_interface_poolhaus_aufenthaltsraum
+          - light.knx_interface_licht_garten
+          - light.knx_interface_licht_abstellraum_schalten
+          - light.knx_interface_licht_nebenraum
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Bewässerung
+      icon: mdi:water
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-neu/garten
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Wasser stoppen
+      icon: mdi:water-off
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_alle_stoppen
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: switch.knx_interface_tor_schalten
+      name: Tor schalten
+      icon: mdi:gate
+      tap_action:
+        action: perform-action
+        perform_action: switch.toggle
+        target:
+          entity_id: switch.knx_interface_tor_schalten
+        confirmation:
+          text: Tor wirklich schalten?
+      icon_tap_action:
+        action: none
+    - type: tile
+      entity: binary_sensor.knx_interface_tor_status
+      name: Tor Status
+      icon: mdi:gate
+  - type: grid
+    cards:
+    - type: heading
+      heading: Energie & Klima
+      icon: mdi:lightning-bolt
+    - type: tile
+      entity: sensor.solarnet_pv_leistung
+      name: PV
+    - type: tile
+      entity: sensor.solarnet_leistung_verbrauch
+      name: Verbrauch
+    - type: tile
+      entity: sensor.solarnet_leistung_netzbezug
+      name: Netzbezug
+    - type: tile
+      entity: sensor.solarnet_leistung_netzeinspeisung
+      name: Einspeisung
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_wohnesszimmer
+      name: Wohnzimmer
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_schlafzimmer
+      name: Schlafzimmer
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_abstellraum
+      name: Abstellraum
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_outdoor_temperature
+      name: Außen
+  badges:
+  - type: entity
+    entity: person.daniel_zehetner
+    name: Daniel
+    show_name: true
+  - type: entity
+    entity: weather.forecast_home
+    name: Wetter
+    show_name: true
+  - type: entity
+    entity: input_boolean.bewasserung_aktiv_master
+    name: Bewässerung
+    show_name: true
+- title: Licht
+  path: licht
+  icon: mdi:lightbulb-group
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Schlafzimmer
+      icon: mdi:bed
+    - type: tile
+      entity: light.schlafzimmer
+      name: Nachtisch
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.nachtischhlampe_links
+      name: Nachtisch links
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.nachttischlampe_rechts
+      name: Nachtisch rechts
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: scene.schlafzimmer_hell
+      name: Hell
+    - type: tile
+      entity: scene.schlafzimmer_lesen
+      name: Lesen
+    - type: tile
+      entity: scene.schlafzimmer_entspannen
+      name: Entspannen
+    - type: tile
+      entity: scene.schlafzimmer_konzentrieren
+      name: Konzentrieren
+    - type: tile
+      entity: scene.schlafzimmer_energie_tanken
+      name: Energie tanken
+    - type: tile
+      entity: scene.schlafzimmer_nachtlicht
+      name: Nachtlicht
+    - type: tile
+      entity: scene.schlafzimmer_wertvoll
+      name: Wertvoll
+  - type: grid
+    cards:
+    - type: heading
+      heading: Außen & Garten
+      icon: mdi:outdoor-lamp
+    - type: tile
+      entity: light.knx_interface_licht_terasse
+      name: Terrasse
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_schalten_licht_terasse
+      name: Terrasse (Schalten)
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_schalten_licht_poolrand
+      name: Poolrand
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_poolhaus_abstellraum
+      name: Poolhaus Abstellraum
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_poolhaus_aufenthaltsraum
+      name: Poolhaus Aufenthalt
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_licht_garten
+      name: Garten (Gruppe)
+      tap_action:
+        action: toggle
+    - type: button
+      name: Garten an
+      icon: mdi:lightbulb-on
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: light.turn_on
+        target:
+          entity_id: light.knx_interface_licht_garten
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Garten aus
+      icon: mdi:lightbulb-off-outline
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: light.turn_off
+        target:
+          entity_id: light.knx_interface_licht_garten
+      grid_options:
+        columns: 6
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Nebenräume
+      icon: mdi:archive-outline
+    - type: tile
+      entity: light.knx_interface_licht_abstellraum_schalten
+      name: Abstellraum
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: light.knx_interface_licht_nebenraum
+      name: Nebenraum
+      tap_action:
+        action: toggle
+- title: Rollos
+  path: rollos
+  icon: mdi:blinds
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Alle & Etagen
+      icon: mdi:home-floor-1
+    - type: button
+      name: Alle auf
+      icon: mdi:arrow-up-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.open_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: Alle Rollos öffnen?
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: Alle stop
+      icon: mdi:stop
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.stop_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: Alle zu
+      icon: mdi:arrow-down-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.close_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: Alle Rollos schließen?
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: EG auf
+      icon: mdi:arrow-up-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.open_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+        confirmation:
+          text: EG Rollos öffnen?
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: EG stop
+      icon: mdi:stop
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.stop_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: EG zu
+      icon: mdi:arrow-down-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.close_cover
+        target:
+          entity_id:
+          - cover.knx_interface
+          - cover.rollo_buro_seitlich_lang
+          - cover.rollo_wz_seitlich_lang
+          - cover.knx_interface_rollo_wz_hinten_lang
+          - cover.knx_interface_rollo_wz_ausgang_lang
+          - cover.knx_interface_rollo_hebeschiebe_links_lang
+          - cover.knx_interface_rollo_hebeschiebe_rechts
+          - cover.knx_interface_rollo_kuche
+        confirmation:
+          text: EG Rollos schließen?
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: OG auf
+      icon: mdi:arrow-up-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.open_cover
+        target:
+          entity_id:
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: OG Rollos öffnen?
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: OG stop
+      icon: mdi:stop
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.stop_cover
+        target:
+          entity_id:
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: button
+      name: OG zu
+      icon: mdi:arrow-down-bold
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: cover.close_cover
+        target:
+          entity_id:
+          - cover.knx_interface_rollo_schlafzimmer
+          - cover.knx_interface_rollo_bad
+          - cover.knx_interface_rollo_gang
+          - cover.knx_interface_rollo_kz_aussen
+          - cover.knx_interface_rollo_kz_aussen_hinten
+          - cover.knx_interface_rollo_kz_mitte
+        confirmation:
+          text: OG Rollos schließen?
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Wohnzimmer
+      icon: mdi:sofa
+    - type: tile
+      entity: cover.knx_interface_rollo_wz_alle_lang
+      name: Alle (Gruppe)
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.rollo_wz_seitlich_lang
+      name: Seitlich
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_wz_hinten_lang
+      name: Hinten
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_wz_ausgang_lang
+      name: Ausgang (Gruppe)
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Terrasse / Hebeschiebe
+      icon: mdi:door-sliding
+    - type: tile
+      entity: cover.knx_interface_rollo_hebeschiebe_links_lang
+      name: Links
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_hebeschiebe_rechts
+      name: Rechts
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Küche
+      icon: mdi:silverware-fork-knife
+    - type: tile
+      entity: cover.knx_interface_rollo_kuche
+      name: Küche
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Büro
+      icon: mdi:desk
+    - type: tile
+      entity: cover.knx_interface
+      name: Vorne
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.rollo_buro_seitlich_lang
+      name: Seitlich
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Schlafzimmer
+      icon: mdi:bed
+    - type: tile
+      entity: cover.knx_interface_rollo_schlafzimmer
+      name: Schlafzimmer
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Kinderzimmer
+      icon: mdi:teddy-bear
+    - type: tile
+      entity: cover.knx_interface_rollo_kz_aussen
+      name: Außen seitlich
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_kz_aussen_hinten
+      name: Außen hinten
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_kz_mitte
+      name: Mitte
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: Bad & Gang
+      icon: mdi:shower
+    - type: tile
+      entity: cover.knx_interface_rollo_bad
+      name: Bad
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+    - type: tile
+      entity: cover.knx_interface_rollo_gang
+      name: Gang
+      features:
+      - type: cover-open-close
+      - type: cover-position
+      grid_options:
+        columns: full
+      features_position: bottom
+- title: Garten
+  path: garten
+  icon: mdi:flower
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Bewässerung
+      icon: mdi:water-pump
+    - type: tile
+      entity: input_boolean.bewasserung_aktiv_master
+      name: Automatik aktiv
+      features:
+      - type: toggle
+      grid_options:
+        columns: full
+    - type: tile
+      entity: script.bewaesserung_programm
+      name: Programm starten
+      icon: mdi:play-circle-outline
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_programm
+        confirmation:
+          text: Ganzes Bewässerungsprogramm starten?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_programm
+        confirmation:
+          text: Ganzes Bewässerungsprogramm starten?
+    - type: tile
+      entity: script.bewaesserung_alle_stoppen
+      name: Alle stoppen
+      icon: mdi:stop-circle-outline
+      color: red
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_alle_stoppen
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_alle_stoppen
+    - type: history-graph
+      title: Aktivität (48h)
+      hours_to_show: 48
+      entities:
+      - entity: script.bewaesserung_haus_vorne_manuell
+        name: Haus Vorne
+      - entity: script.bewaesserung_terasse_links_manuell
+        name: Terrasse Links
+      - entity: script.bewaesserung_terasse_rechts_manuell
+        name: Terrasse Rechts
+      - entity: script.bewaesserung_links_mitte_manuell
+        name: Links Mitte
+      - entity: script.bewaesserung_links_hinten_manuell
+        name: Links Hinten
+      - entity: script.bewaesserung_garage_vorne_manuell
+        name: Garage Vorne
+      - entity: script.bewaesserung_garage_seitlich_manuell
+        name: Garage Seitlich
+      - entity: script.bewaesserung_rechts_hinten_manuell
+        name: Rechts Hinten
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Haus Vorne
+      icon: mdi:home-outline
+    - type: tile
+      entity: script.bewaesserung_haus_vorne_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_haus_vorne_manuell
+        confirmation:
+          text: Haus Vorne jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_haus_vorne_manuell
+        confirmation:
+          text: Haus Vorne jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_haus_vorne_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_haus_vorne_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Terrasse Links
+      icon: mdi:table-chair
+    - type: tile
+      entity: script.bewaesserung_terasse_links_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_terasse_links_manuell
+        confirmation:
+          text: Terrasse Links jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_terasse_links_manuell
+        confirmation:
+          text: Terrasse Links jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_terasse_links_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_terasse_links_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Terrasse Rechts
+      icon: mdi:table-chair
+    - type: tile
+      entity: script.bewaesserung_terasse_rechts_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_terasse_rechts_manuell
+        confirmation:
+          text: Terrasse Rechts jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_terasse_rechts_manuell
+        confirmation:
+          text: Terrasse Rechts jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_terasse_rechts_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_terasse_rechts_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Links Mitte
+      icon: mdi:flower
+    - type: tile
+      entity: script.bewaesserung_links_mitte_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_links_mitte_manuell
+        confirmation:
+          text: Links Mitte jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_links_mitte_manuell
+        confirmation:
+          text: Links Mitte jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_links_mitte_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_links_mitte_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Links Hinten
+      icon: mdi:flower
+    - type: tile
+      entity: script.bewaesserung_links_hinten_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_links_hinten_manuell
+        confirmation:
+          text: Links Hinten jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_links_hinten_manuell
+        confirmation:
+          text: Links Hinten jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_links_hinten_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_links_hinten_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Garage Vorne
+      icon: mdi:garage
+    - type: tile
+      entity: script.bewaesserung_garage_vorne_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_garage_vorne_manuell
+        confirmation:
+          text: Garage Vorne jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_garage_vorne_manuell
+        confirmation:
+          text: Garage Vorne jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_garage_vorne_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_garage_vorne_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Garage Seitlich
+      icon: mdi:garage-variant
+    - type: tile
+      entity: script.bewaesserung_garage_seitlich_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_garage_seitlich_manuell
+        confirmation:
+          text: Garage Seitlich jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_garage_seitlich_manuell
+        confirmation:
+          text: Garage Seitlich jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_garage_seitlich_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_garage_seitlich_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Rechts Hinten
+      icon: mdi:flower-outline
+    - type: tile
+      entity: script.bewaesserung_rechts_hinten_manuell
+      name: Jetzt starten
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_rechts_hinten_manuell
+        confirmation:
+          text: Rechts Hinten jetzt bewässern?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.bewaesserung_rechts_hinten_manuell
+        confirmation:
+          text: Rechts Hinten jetzt bewässern?
+    - type: tile
+      entity: input_boolean.bewasserung_rechts_hinten_aktiv
+      name: Im Programm
+      tap_action:
+        action: toggle
+    - type: tile
+      entity: input_number.bewasserung_rechts_hinten_dauer
+      name: Dauer
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: full
+      features_position: inline
+  - type: grid
+    cards:
+    - type: heading
+      heading: Mähroboter
+      icon: mdi:robot-mower
+    - type: tile
+      entity: lawn_mower.am310e_nera
+      name: AM310E
+      features:
+      - type: lawn-mower-commands
+        commands:
+        - start_pause
+        - dock
+      grid_options:
+        columns: full
+    - type: tile
+      entity: device_tracker.husqvarna_amc
+      name: Position (home = Ladestation)
+    - type: tile
+      entity: switch.husqvarna_amc_internetzugang
+      name: Internetzugang
+  - type: grid
+    cards:
+    - type: heading
+      heading: Tor
+      icon: mdi:gate
+    - type: tile
+      entity: switch.knx_interface_tor_schalten
+      name: Öffnen / schließen
+      icon: mdi:gate
+      tap_action:
+        action: perform-action
+        perform_action: switch.toggle
+        target:
+          entity_id: switch.knx_interface_tor_schalten
+        confirmation:
+          text: Tor wirklich schalten?
+      icon_tap_action:
+        action: none
+    - type: tile
+      entity: binary_sensor.knx_interface_tor_status
+      name: Status
+      icon: mdi:gate
+- title: Klima
+  path: klima
+  icon: mdi:heat-pump
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Räume
+      icon: mdi:home-thermometer
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_wohnesszimmer
+      name: Wohnzimmer
+      features:
+      - type: target-temperature
+      grid_options:
+        columns: full
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_schlafzimmer
+      name: Schlafzimmer
+      features:
+      - type: target-temperature
+      grid_options:
+        columns: full
+    - type: tile
+      entity: climate.knx_interface_temperatur_innen_abstellraum
+      name: Abstellraum
+      features:
+      - type: target-temperature
+      grid_options:
+        columns: full
+    - type: history-graph
+      title: Temperaturen (24h)
+      hours_to_show: 24
+      entities:
+      - entity: climate.knx_interface_temperatur_innen_wohnesszimmer
+        name: Wohnzimmer
+      - entity: climate.knx_interface_temperatur_innen_schlafzimmer
+        name: Schlafzimmer
+      - entity: climate.knx_interface_temperatur_innen_abstellraum
+        name: Abstellraum
+      - entity: sensor.ba_svm_10_200_12_e_em_outdoor_temperature
+        name: Außen
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Warmwasser
+      icon: mdi:water-boiler
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_hot_water_temp
+      name: Temperatur
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_current_hot_water_mode
+      name: Modus
+    - type: tile
+      entity: select.ba_svm_10_200_12_e_em_hot_water_amount
+      name: Menge
+      features:
+      - type: select-options
+      grid_options:
+        columns: full
+    - type: tile
+      entity: select.ba_svm_10_200_12_e_em_hot_water_boost
+      name: Boost
+      features:
+      - type: select-options
+      grid_options:
+        columns: full
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_hot_water_top_bt7
+      name: Oben (BT7)
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_hot_water_charging_bt6
+      name: Ladung (BT6)
+  - type: grid
+    cards:
+    - type: heading
+      heading: Wärmepumpe
+      icon: mdi:heat-pump
+    - type: tile
+      entity: select.ba_svm_10_200_12_e_em_op_mode
+      name: Betriebsmodus
+      features:
+      - type: select-options
+      grid_options:
+        columns: full
+    - type: tile
+      entity: switch.ba_svm_10_200_12_e_em_smart_control
+      name: Smart Control
+    - type: tile
+      entity: switch.ba_svm_10_200_12_e_em_temporary_lux
+      name: Temporary Lux
+    - type: tile
+      entity: binary_sensor.ba_svm_10_200_12_e_em_alarm
+      name: Alarm
+    - type: tile
+      entity: binary_sensor.ba_svm_10_200_12_e_em_konnektivitat
+      name: Verbindung
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_status
+      name: Status
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_degree_minutes
+      name: Gradminuten
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_calculated_supply_climate_system_1
+      name: Vorlauf Soll
+    - type: tile
+      entity: sensor.ba_svm_10_200_12_e_em_average_outdoor_temp_bt1
+      name: Ø Außen (BT1)
+    - type: button
+      name: Technik-Details
+      icon: mdi:wrench
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-neu/technik
+      grid_options:
+        columns: full
+        rows: 2
+- title: Energie
+  path: energie
+  icon: mdi:solar-power-variant
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Jetzt
+      icon: mdi:flash
+    - type: tile
+      entity: sensor.solarnet_pv_leistung
+      name: PV
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.solarnet_leistung_verbrauch
+      name: Verbrauch
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.solarnet_leistung_netzbezug
+      name: Netzbezug
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.solarnet_leistung_netzeinspeisung
+      name: Einspeisung
+      features:
+      - type: trend-graph
+    - type: gauge
+      entity: sensor.solarnet_pv_leistung
+      name: PV (W)
+      min: 0
+      max: 10000
+      needle: true
+      severity:
+        green: 4000
+        yellow: 1000
+        red: 0
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.solarnet_leistung_verbrauch
+      name: Verbrauch (W)
+      min: 0
+      max: 10000
+      needle: true
+      severity:
+        green: 0
+        yellow: 3000
+        red: 6000
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.solarnet_autarkiegrad
+      name: Autarkie
+      min: 0
+      max: 100
+      needle: true
+      severity:
+        green: 70
+        yellow: 30
+        red: 0
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.solarnet_relativer_eigenverbrauch
+      name: Eigenverbrauch
+      min: 0
+      max: 100
+      needle: true
+      severity:
+        green: 70
+        yellow: 30
+        red: 0
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Verlauf
+      icon: mdi:chart-bar
+    - type: statistics-graph
+      title: Letzte 48 Stunden
+      period: hour
+      stat_types:
+      - change
+      chart_type: bar
+      entities:
+      - entity: sensor.pv_zehetner_daniel_energie_gesamt
+        name: PV Ertrag
+      - entity: sensor.smart_meter_ts_65a_3_bezogene_wirkenergie
+        name: Netzbezug
+      - entity: sensor.smart_meter_ts_65a_3_eingespeiste_wirkenergie
+        name: Einspeisung
+      grid_options:
+        columns: full
+      hours_to_show: 48
+    - type: statistics-graph
+      title: PV pro Tag
+      period: day
+      stat_types:
+      - change
+      chart_type: bar
+      entities:
+      - entity: sensor.pv_zehetner_daniel_energie_gesamt
+        name: PV Ertrag
+      grid_options:
+        columns: full
+    - type: statistics-graph
+      title: Netzbezug & Einspeisung pro Tag
+      period: day
+      stat_types:
+      - change
+      chart_type: bar
+      entities:
+      - entity: sensor.smart_meter_ts_65a_3_bezogene_wirkenergie
+        name: Netzbezug
+      - entity: sensor.smart_meter_ts_65a_3_eingespeiste_wirkenergie
+        name: Einspeisung
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Zähler & Geräte
+      icon: mdi:meter-electric
+    - type: entities
+      title: Energiezähler
+      show_header_toggle: false
+      entities:
+      - entity: sensor.pv_zehetner_daniel_energie_gesamt
+        name: PV Gesamtertrag
+      - entity: sensor.smart_meter_ts_65a_3_eingespeiste_wirkenergie
+        name: Eingespeist
+      - entity: sensor.smart_meter_ts_65a_3_bezogene_wirkenergie
+        name: Bezogen
+      - entity: sensor.smart_meter_ts_65a_3_wirkleistung
+        name: Aktuelle Wirkleistung
+      grid_options:
+        columns: full
+    - type: entities
+      title: Wechselrichter
+      show_header_toggle: false
+      entities:
+      - entity: sensor.pv_zehetner_daniel_wechselrichterstatus
+        name: Status
+      - entity: sensor.pv_zehetner_daniel_statusnachricht
+        name: Meldung
+      - entity: sensor.pv_zehetner_daniel_leistung_ac
+        name: Leistung AC
+      - entity: sensor.pv_zehetner_daniel_spannung_dc
+        name: Spannung DC
+      - entity: sensor.pv_zehetner_daniel_stromstarke_dc
+        name: Strom DC
+      - entity: sensor.pv_zehetner_daniel_dc_spannung_2
+        name: Spannung DC 2
+      - entity: sensor.pv_zehetner_daniel_dc_stromstarke_2
+        name: Strom DC 2
+      grid_options:
+        columns: full
+    - type: entities
+      title: Smart Meter
+      show_header_toggle: false
+      entities:
+      - entity: sensor.solarnet_zahlermodus
+        name: Zählermodus
+      - entity: sensor.smart_meter_ts_65a_3_zahlerposition
+        name: Position
+      - entity: sensor.smart_meter_ts_65a_3_netzfrequenz
+        name: Netzfrequenz
+      - entity: sensor.smart_meter_ts_65a_3_leistungsfaktor
+        name: Leistungsfaktor
+      grid_options:
+        columns: full
+- title: Pool
+  path: pool
+  icon: mdi:pool
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Wasser
+      icon: mdi:water
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_ph_wert
+      name: pH
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_redox_potential
+      name: Redox
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_wassertemperatur
+      name: Wasser
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_salzgehalt
+      name: Salz
+      features:
+      - type: trend-graph
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_benotigter_ph_wert
+      name: pH Soll
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_benotigtes_redox_potential
+      name: Redox Soll
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_verbindungsstatus
+      name: Verbindung
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_letzter_datenstand
+      name: Datenstand
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_poolvolumen
+      name: Volumen
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pumpen & Elektrolyse
+      icon: mdi:pump
+    - type: tile
+      entity: binary_sensor.aseko_asin_aqua_salt_110220989_filtrationspumpe_lauft
+      name: Filtration
+    - type: tile
+      entity: binary_sensor.aseko_asin_aqua_salt_110220989_wasserfluss_zu_den_sensoren
+      name: Wasserfluss
+    - type: tile
+      entity: binary_sensor.aseko_asin_aqua_salt_110220989_ph_minus_pumpe_lauft
+      name: pH- Pumpe
+    - type: tile
+      entity: binary_sensor.aseko_asin_aqua_salt_110220989_chlorpumpe_lauft
+      name: Chlorpumpe (unzuverlässig)
+    - type: tile
+      entity: binary_sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_aktiv
+      name: Elektrolyseur
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_leistung
+      name: Leistung
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_richtung
+      name: Richtung
+    - type: tile
+      entity: sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_aktiv_dauer_24h
+      name: Aktiv in 24h
+  - type: grid
+    cards:
+    - type: heading
+      heading: Dosierung
+      icon: mdi:cup-water
+    - type: tile
+      entity: input_number.pool_ph_kanister_fuellstand
+      name: pH- Füllstand
+      grid_options:
+        columns: full
+    - type: tile
+      entity: script.pool_ph_kanister_nachfuellen
+      name: pH- nachgefüllt
+      grid_options:
+        columns: full
+      icon: mdi:beaker-plus-outline
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.pool_ph_kanister_nachfuellen
+        confirmation:
+          text: Kanister als voll eintragen?
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.pool_ph_kanister_nachfuellen
+        confirmation:
+          text: Kanister als voll eintragen?
+    - type: entities
+      title: Verbrauch & Einstellungen
+      show_header_toggle: false
+      entities:
+      - entity: sensor.aseko_asin_aqua_salt_110220989_durchflussrate_chlor
+        name: Durchflussrate Chlor
+      - entity: sensor.aseko_asin_aqua_salt_110220989_durchflussrate_ph
+        name: Durchflussrate pH-
+      - entity: sensor.aseko_asin_aqua_salt_110220989_ph_verbraucht_seit_nachfullung
+        name: pH- seit Nachfüllung
+      - entity: sensor.aseko_asin_aqua_salt_110220989_ph_verbraucht_gesamt
+        name: pH- gesamt
+      - entity: input_number.pool_ph_kanister_kapazitaet
+        name: Kanister Kapazität
+      - entity: sensor.aseko_asin_aqua_salt_110220989_verzogerung_nach_dosierung
+        name: Verzögerung nach Dosierung
+      - entity: sensor.aseko_asin_aqua_salt_110220989_verzogerung_nach_start
+        name: Verzögerung nach Start
+      - entity: update.aseko_local_update_2
+        name: Integration Update
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Verlauf
+      icon: mdi:chart-line
+    - type: tile
+      entity: input_select.pool_chart_zeitraum
+      name: Zeitraum
+      features:
+      - type: select-options
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 6 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: pH-Wert
+          show_states: true
+        graph_span: 6h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_ph_wert
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigter_ph_wert
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 24 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: pH-Wert
+          show_states: true
+        graph_span: 24h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_ph_wert
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigter_ph_wert
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 7 Tage
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: pH-Wert
+          show_states: true
+        graph_span: 7d
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_ph_wert
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigter_ph_wert
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 6 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Redox-Potential
+          show_states: true
+        graph_span: 6h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_redox_potential
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigtes_redox_potential
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 24 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Redox-Potential
+          show_states: true
+        graph_span: 24h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_redox_potential
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigtes_redox_potential
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 7 Tage
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Redox-Potential
+          show_states: true
+        graph_span: 7d
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_redox_potential
+          name: aktuell
+        - entity: sensor.aseko_asin_aqua_salt_110220989_benotigtes_redox_potential
+          name: Soll
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 6 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Wassertemperatur
+          show_states: true
+        graph_span: 6h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_wassertemperatur
+          name: Wassertemperatur
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 24 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Wassertemperatur
+          show_states: true
+        graph_span: 24h
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_wassertemperatur
+          name: Wassertemperatur
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 7 Tage
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Wassertemperatur
+          show_states: true
+        graph_span: 7d
+        series:
+        - entity: sensor.aseko_asin_aqua_salt_110220989_wassertemperatur
+          name: Wassertemperatur
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 6 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Elektrolyseur aktiv
+          show_states: true
+        graph_span: 6h
+        series:
+        - entity: binary_sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_aktiv
+          name: Elektrolyseur aktiv
+          type: line
+          curve: stepline
+          transform: 'return x === ''on'' ? 1 : 0;'
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 24 Stunden
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Elektrolyseur aktiv
+          show_states: true
+        graph_span: 24h
+        series:
+        - entity: binary_sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_aktiv
+          name: Elektrolyseur aktiv
+          type: line
+          curve: stepline
+          transform: 'return x === ''on'' ? 1 : 0;'
+      grid_options:
+        columns: full
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.pool_chart_zeitraum
+        state: 7 Tage
+      card:
+        type: custom:apexcharts-card
+        header:
+          show: true
+          title: Elektrolyseur aktiv
+          show_states: true
+        graph_span: 7d
+        series:
+        - entity: binary_sensor.aseko_asin_aqua_salt_110220989_elektrolyseur_aktiv
+          name: Elektrolyseur aktiv
+          type: line
+          curve: stepline
+          transform: 'return x === ''on'' ? 1 : 0;'
+      grid_options:
+        columns: full
+- title: Haushalt
+  path: haushalt
+  icon: mdi:washing-machine
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Geschirrspüler
+      icon: mdi:dishwasher
+    - type: tile
+      entity: sensor.geschirrspuler_betriebszustand
+      name: Zustand
+    - type: tile
+      entity: sensor.geschirrspuler_programm_fortschritt
+      name: Fortschritt
+    - type: tile
+      entity: sensor.geschirrspuler_programm_endzeit
+      name: Endzeit
+    - type: tile
+      entity: sensor.geschirrspuler_tur
+      name: Tür
+    - type: tile
+      entity: select.geschirrspuler_aktives_programm
+      name: Aktives Programm
+      grid_options:
+        columns: full
+    - type: tile
+      entity: select.geschirrspuler_ausgewahltes_programm
+      name: Programm wählen
+      features:
+      - type: select-options
+      grid_options:
+        columns: full
+    - type: tile
+      entity: number.geschirrspuler_start_in_relativ
+      name: Start in
+      grid_options:
+        columns: full
+    - type: button
+      name: Programm stoppen
+      icon: mdi:stop-circle-outline
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.geschirrspuler_programm_stoppen
+        confirmation:
+          text: Programm wirklich stoppen?
+      grid_options:
+        columns: full
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Optionen
+      icon: mdi:tune
+    - type: tile
+      entity: switch.geschirrspuler_einschalter
+      name: Einschalter
+    - type: tile
+      entity: switch.geschirrspuler_halbe_beladung
+      name: Halbe Beladung
+    - type: tile
+      entity: switch.geschirrspuler_intensivzone
+      name: Intensivzone
+    - type: tile
+      entity: switch.geschirrspuler_vario_speed
+      name: Vario Speed
+    - type: tile
+      entity: switch.geschirrspuler_stille_auf_abruf
+      name: Stille auf Abruf
+    - type: entities
+      title: Konnektivität
+      show_header_toggle: false
+      entities:
+      - entity: binary_sensor.geschirrspuler_konnektivitat
+        name: Verbindung
+      - entity: binary_sensor.geschirrspuler_fernstart
+        name: Fernstart verfügbar
+      - entity: binary_sensor.geschirrspuler_fernsteuerung
+        name: Fernsteuerung aktiviert
+      - entity: switch.siemens_dishwasher_011060386223000149_internet_access
+        name: Internetzugang
+      - entity: device_tracker.siemens_dishwasher_011060386223000149
+        name: Netzwerkstatus
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Saugroboter
+      icon: mdi:robot-vacuum
+    - type: tile
+      entity: vacuum.wohnzimmer_saros_10r
+      name: Saros 10R
+      features:
+      - type: vacuum-commands
+        commands:
+        - start_pause
+        - stop
+        - return_home
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Einkauf & WLAN
+      icon: mdi:cart
+    - type: todo-list
+      entity: todo.einkaufsliste
+      grid_options:
+        columns: full
+    - type: tile
+      entity: switch.fritz_box_7590_ax_wi_fi_fritz_box_gastzugang
+      name: Gäste-WLAN
+      features:
+      - type: toggle
+      grid_options:
+        columns: full
+- title: Technik
+  path: technik
+  icon: mdi:wrench
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Heizkreis
+      icon: mdi:radiator
+    - type: entities
+      title: Heizkreis
+      show_header_toggle: false
+      entities:
+      - entity: sensor.ba_svm_10_200_12_e_em_supply_line_eb101_bt12
+        name: Vorlauf (BT12)
+      - entity: sensor.ba_svm_10_200_12_e_em_return_line_eb101_bt3
+        name: Rücklauf (BT3)
+      - entity: sensor.ba_svm_10_200_12_e_em_external_supply_line_bt25
+        name: Ext. Vorlauf (BT25)
+      - entity: sensor.ba_svm_10_200_12_e_em_external_return_line_bt71
+        name: Ext. Rücklauf (BT71)
+      - entity: sensor.ba_svm_10_200_12_e_em_flow_sensor_bf1
+        name: Durchfluss (BF1)
+      - entity: sensor.ba_svm_10_200_12_e_em_heating_curve
+        name: Heizkurve
+      - entity: number.ba_svm_10_200_12_e_em_climate_system
+        name: Offset System 1
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Kühlung
+      icon: mdi:snowflake
+    - type: entities
+      title: Kühlung
+      show_header_toggle: false
+      entities:
+      - entity: sensor.ba_svm_10_200_12_e_em_cooling_permitted
+        name: Kühlung erlaubt
+      - entity: sensor.ba_svm_10_200_12_e_em_calculated_cooling_supply_climate_system_1
+        name: Kühl-Vorlauf Soll
+      - entity: sensor.ba_svm_10_200_12_e_em_extern_cooling_supp_line_bt25
+        name: Ext. Kühl-Vorlauf (BT25)
+      - entity: sensor.ba_svm_10_200_12_e_em_cooling_curve
+        name: Kühlkurve
+      - entity: select.ba_svm_10_200_12_e_em_cool_heat_sensor
+        name: Sensor Heiz/Kühl
+      - entity: number.ba_svm_10_200_12_e_em_cooling_offset_climate_system_1
+        name: Kühl-Offset System 1
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Kältekreis
+      icon: mdi:heat-pump-outline
+    - type: entities
+      title: Verdichter & Kältekreis
+      show_header_toggle: false
+      entities:
+      - entity: sensor.ba_svm_10_200_12_e_em_current_compressor_frequency_eb101
+        name: Frequenz (EB101)
+      - entity: sensor.ba_svm_10_200_12_e_em_requested_compressor_freq_eb101
+        name: Frequenz Soll
+      - entity: sensor.ba_svm_10_200_12_e_em_discharge_eb101_bt14
+        name: Heißgas (BT14)
+      - entity: sensor.ba_svm_10_200_12_e_em_suction_gas_eb101_bt17
+        name: Sauggas (BT17)
+      - entity: sensor.ba_svm_10_200_12_e_em_liquid_line_eb101_bt15
+        name: Flüssigkeitsleitung (BT15)
+      - entity: sensor.ba_svm_10_200_12_e_em_evaporator_eb101_bt16
+        name: Verdampfer (BT16)
+      - entity: sensor.ba_svm_10_200_12_e_em_high_pressure_sensor_eb101_bp4
+        name: Hochdruck (BP4)
+      - entity: sensor.ba_svm_10_200_12_e_em_low_pressure_eb101_bp8
+        name: Niederdruck (BP8)
+      - entity: sensor.ba_svm_10_200_12_e_em_outd_temperature_eb101_bt28
+        name: Außengerät (BT28)
+      - entity: sensor.ba_svm_10_200_12_e_em_charge_pump_speed_eb101_gp12
+        name: Ladepumpe (GP12)
+      - entity: binary_sensor.ba_svm_10_200_12_e_em_charge_pump_eb101_gp12
+        name: Ladepumpe aktiv
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Energiestatistik
+      icon: mdi:counter
+    - type: entities
+      title: Energiestatistik
+      show_header_toggle: false
+      entities:
+      - entity: sensor.ba_svm_10_200_12_e_em_heating_compressor_only
+        name: Heizung (Verdichter)
+      - entity: sensor.ba_svm_10_200_12_e_em_heating_including_int_add_heat
+        name: Heizung (gesamt)
+      - entity: sensor.ba_svm_10_200_12_e_em_hot_water_compressor_only
+        name: Warmwasser (Verdichter)
+      - entity: sensor.ba_svm_10_200_12_e_em_hot_water_including_int_add_heat
+        name: Warmwasser (gesamt)
+      - entity: sensor.ba_svm_10_200_12_e_em_cooling_compressor_only
+        name: Kühlung (Verdichter)
+      - entity: sensor.ba_svm_10_200_12_e_em_total_operating_time
+        name: Betriebsstunden gesamt
+      - entity: sensor.ba_svm_10_200_12_e_em_int_elec_add_heat
+        name: Elektro-Zusatzheizung
+      - entity: sensor.ba_svm_10_200_12_e_em_current_be1
+        name: Strom BE1
+      - entity: sensor.ba_svm_10_200_12_e_em_current_be2
+        name: Strom BE2
+      - entity: sensor.ba_svm_10_200_12_e_em_current_be3
+        name: Strom BE3
+      grid_options:
+        columns: full
+  subview: true
+  back_path: /zuhause-neu/klima
